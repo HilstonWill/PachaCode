@@ -7,6 +7,8 @@ import { useRanking, useWeights, Q_MAX } from '../lib/state';
 import { analyzeL1, buildModelRef, level1 } from '../engine/signature';
 import { evidenceFor } from '../lib/evidence';
 import { SERVICES } from '../lib/huanuco';
+// Fichas sin página en el catálogo de la Khipu Field Guide (comprobado el 2026-11-29).
+const KFG_SIN_PAGINA = new Set(['KH0483']);
 
 const KIND_LABEL = { num: 'Valor', color: 'Color', pos: 'Posición', struct: 'Estructura', missing: 'Faltantes' };
 
@@ -45,7 +47,7 @@ export default function Ficha({ id }: { id: string }) {
                 <span className="tag dim">{res.n} cuerdas · {res.groups} grupos · {fmt(res.known * 100)} % valores</span>
               </>
             ) : <span className="tag red">No evaluable: {res.reason}</span>}
-            {rec.kh && <a className="tag link" href={`https://www.khipufieldguide.com/sketchbook/khipus/${rec.kh}/html/${rec.kh}.html`} target="_blank" rel="noreferrer">Khipu Field Guide ↗</a>}
+            {rec.kh && !KFG_SIN_PAGINA.has(rec.kh) && <a className="tag link" href={`https://www.khipufieldguide.com/catalog/${rec.kh}.html`} target="_blank" rel="noreferrer">Khipu Field Guide ↗</a>}
             {rec.img && <a className="tag link" href={rec.img} target="_blank" rel="noreferrer">Imagen de la ficha ↗</a>}
           </div>
         </div>

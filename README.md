@@ -14,12 +14,12 @@ y demuestra con **pruebas de permutación** que las coincidencias encontradas no
 |---|---|---|
 | 1 | Repositorio público | Este repo: código, [instrucciones de reproducción](#reproducir) y [declaración de uso de IA](#uso-de-herramientas-de-ia-declaración-obligatoria). Licencia [MIT](LICENSE). |
 | 2 | Demo en vivo | **https://pachacode.vercel.app** · API: https://pachacode-api.onrender.com/api |
-| 3 | Presentación (láminas con enlace abierto) | [Enlace a las láminas](https://claude.ai/artifact/8PfZa4ZRzon8Lt6cuGULbX): 8 láminas de pitch y un anexo para preguntas |
+| 3 | Presentación (láminas con enlace abierto) | [Enlace a las láminas](https://claude.ai/artifact/8PfZa4ZRzon8Lt6cuGULbX): 8 láminas de pitch, con el video de 50 s de la plataforma |
 | 4 | Pitch en vivo | 5 min de exposición y 3 min de preguntas, en español |
 | 5 | Uso del corpus | [`docs/USO_DEL_CORPUS.md`](docs/USO_DEL_CORPUS.md), con un resumen [más abajo](#uso-del-corpus) |
 | 6 | Pregunta respondida | **Principal: Nivel 2.** Secundarias: Niveles 1 y 3 (ver [Pregunta respondida](#pregunta-respondida)) |
 
-**Equipo:** [Nombre del equipo] · [Integrantes y roles]
+**Equipo: Yachay Core** · Hilston Will Callañaupa Chihuantito · Yesica Rivera Cereceda
 
 > La API usa un servidor gratuito que se duerme sin uso: el primer pedido puede tardar cerca de un minuto. La web avisa mientras despierta y también puede calcular todo en el navegador con el mismo motor.
 
