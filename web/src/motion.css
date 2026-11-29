@@ -292,3 +292,20 @@
 .csv-drop .small { flex: 1; min-width: 200px; }
 .csv-ok { color: #7fb3a8; font-size: 14px; margin: 0 0 10px; }
 @media (max-width: 700px) { .csv-drop .btn { width: 100%; } }
+
+/* Trae tu quipu: efecto de baraja al «Mezclar orden» */
+.baraja .pend { transform-box: fill-box; transform-origin: 50% 0%; }
+@keyframes baraja-a { 0% { transform: none; } 30% { transform: translate(22px, -26px) rotate(5deg); } 60% { transform: translate(-18px, -34px) rotate(-4deg); } 100% { transform: translate(0, -8px); } }
+@keyframes baraja-b { 0% { transform: none; } 30% { transform: translate(-24px, -18px) rotate(-6deg); } 60% { transform: translate(16px, -30px) rotate(3deg); } 100% { transform: translate(0, -8px); } }
+@keyframes baraja-c { 0% { transform: none; } 30% { transform: translate(10px, -34px) rotate(3deg); } 60% { transform: translate(-26px, -16px) rotate(-5deg); } 100% { transform: translate(0, -8px); } }
+@keyframes asentar { 0% { transform: translateY(-34px); opacity: 0; } 70% { transform: translateY(4px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.baraja.barajando .pend:nth-of-type(3n) { animation: baraja-a .65s ease-in-out both; }
+.baraja.barajando .pend:nth-of-type(3n+1) { animation: baraja-b .65s ease-in-out both; animation-delay: .04s; }
+.baraja.barajando .pend:nth-of-type(3n+2) { animation: baraja-c .65s ease-in-out both; animation-delay: .08s; }
+.baraja.asentando .pend { animation: asentar .45s cubic-bezier(.2,.8,.3,1.2) both; }
+.baraja.asentando .pend:nth-of-type(4n+1) { animation-delay: .02s; }
+.baraja.asentando .pend:nth-of-type(4n+2) { animation-delay: .07s; }
+.baraja.asentando .pend:nth-of-type(4n+3) { animation-delay: .12s; }
+.baraja.asentando .pend:nth-of-type(4n) { animation-delay: .17s; }
+.baraja.barajando .v-label, .baraja.barajando .o-label { opacity: .35; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .baraja .pend { animation: none !important; } }

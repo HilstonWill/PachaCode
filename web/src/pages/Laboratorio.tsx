@@ -152,10 +152,16 @@ export default function Laboratorio() {
     else setErr(`No encontré ${loadId}`);
   };
 
+  const [fase, setFase] = useState<'' | 'barajando' | 'asentando'>('');
   const shuffle = () => {
     const l = parseCsv(text).cords;
     for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i].valor, l[j].valor, l[i].color, l[j].color] = [l[j].valor, l[i].valor, l[j].color, l[i].color]; }
-    setText('# cuerdas mezcladas (grupos fijos)\n' + l.map((c) => `${c.valor ?? ''}, ${c.color ?? ''}, ${c.grupo}`).join('\n'));
+    const nuevo = '# cuerdas mezcladas (grupos fijos)\n' + l.map((c) => `${c.valor ?? ''}, ${c.color ?? ''}, ${c.grupo}`).join('\n');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setText(nuevo); return; }
+    // efecto de baraja: las cuerdas se levantan y se mezclan; luego cae el nuevo orden
+    setFase('barajando');
+    window.setTimeout(() => { setText(nuevo); setRes(null); setFase('asentando'); }, 650);
+    window.setTimeout(() => setFase(''), 1250);
   };
 
   const maxN = res ? Math.max(...res.permutacion.histograma.map((h) => h.n)) : 1;
@@ -190,7 +196,7 @@ export default function Laboratorio() {
           {archivo && <p className={archivo.ok ? 'csv-ok' : 'warn'}>{archivo.msg}</p>}
           <div className="presets">
             <button className="btn ghost sm" onClick={() => { setText(HUANUCO_CSV); setArchivo(null); }}>Huánuco</button>
-            <button className="btn ghost sm" onClick={shuffle}>Mezclar orden</button>
+            <button className="btn ghost sm" onClick={shuffle} disabled={fase !== ''}>{fase ? 'Barajando…' : 'Mezclar orden'}</button>
             <span className="load">
               <input value={loadId} onChange={(e) => setLoadId(e.target.value)} placeholder="QU0479/KH0494" />
               <button className="btn ghost sm" onClick={loadFicha}>Cargar ficha</button>
@@ -222,7 +228,7 @@ export default function Laboratorio() {
         </div>
         <div className="card">
           <h2>Vista previa</h2>
-          <div className="scroll-x"><QuipuSVG rec={preview} len={200} step={15} block={res?.bloques ?? null} closing={res?.parCierre ?? null} showValues /></div>
+          <div className={`scroll-x baraja ${fase}`}><QuipuSVG rec={preview} len={200} step={15} block={res?.bloques ?? null} closing={res?.parCierre ?? null} showValues /></div>
         </div>
       </div>
 
