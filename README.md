@@ -52,6 +52,21 @@ La evidencia para el arqueólogo de cada candidato está en la demo (Top 5 y Fic
 - los datos faltantes;
 - una prueba de permutación en vivo.
 
+### Términos en palabras simples
+
+| Término | Qué significa | Ejemplo |
+|---|---|---|
+| **p** (p-valor) | Probabilidad de que el parecido sea suerte. Cuanto más pequeño, menos probable. | Inkawasi: p = 0,001, solo 1 de cada 1 000 mezclas igualó al orden real. |
+| **q** (q-valor) | El p corregido porque se revisan cientos de fichas a la vez. | q ≤ 0,10: como máximo 1 de cada 10 compatibles podría ser suerte. |
+| **FDR / Benjamini–Hochberg** | La tasa máxima de falsos hallazgos (FDR) y el método que la controla, convirtiendo los p en q. | FDR ≤ 10 % sobre 470 fichas. |
+| **Permutación** | Desordenar las cuerdas de una ficha, como barajar cartas, sin cambiar valores ni colores, y recalcular. | 1 000 mezclas por ficha. |
+| **Firma** | Las 16 medidas que describen la forma de un quipu, como una huella digital. | La firma de Huánuco vale 100. |
+| **Puntaje** | Promedio ponderado de las 16 medidas, de 0 a 100. | Top 1: 68,1 puntos. |
+| **Ficha evaluable** | Quipu con datos suficientes para medirlo: 6 cuerdas o más, la mitad de los valores y uno positivo. | 470 de 588. |
+| **z** | Cuántas desviaciones típicas está el puntaje real por encima del promedio de las mezclas. | Huánuco: z = 7,1. |
+
+Glosario completo, con 27 términos: [pachacode.vercel.app/metodo/glosario](https://pachacode.vercel.app/metodo/glosario). En la plataforma, el «?» junto a cada término muestra la misma explicación.
+
 ## Uso del corpus
 
 Resumen; el detalle está en [`docs/USO_DEL_CORPUS.md`](docs/USO_DEL_CORPUS.md).
