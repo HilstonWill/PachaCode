@@ -87,7 +87,7 @@ Resumen; el detalle está en [`docs/USO_DEL_CORPUS.md`](docs/USO_DEL_CORPUS.md).
 - **Ficha / Comparador:** Huánuco frente al candidato con los bloques, el par de cierre y el alineamiento cromático. Incluye un radar de 16 métricas, evidencia en palabras y una prueba de permutación en vivo.
 - **Top 5 (Nivel 2):** candidatos con evidencia, un laboratorio de pesos y una prueba de robustez.
 - **Validación (Nivel 3):** permutación del corpus completo, controles positivo y negativo, y límites.
-- **Trae tu quipu:** pega las cuerdas de cualquier quipu y obtén su firma, su p, su percentil y sus «quipus hermanos».
+- **Trae tu quipu:** sube un CSV (o arrástralo) con las cuerdas de cualquier quipu y obtén su firma, su p, su percentil y sus «quipus hermanos». «Mezclar orden» baraja las cuerdas para ver cómo cae el puntaje sin su orden original.
 - **Mapa y Método:** procedencias, fórmulas, pesos y reproducción.
 
 - **Guía y glosario:** cada pantalla tiene un recorrido guiado (botón «?» del menú) que explica qué muestra cada parte y para qué sirve. Los términos técnicos (p, q, z, percentil…) llevan un «?» con su explicación en palabras simples, y el glosario completo está en Método.
