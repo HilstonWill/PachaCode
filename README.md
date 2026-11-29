@@ -14,7 +14,7 @@ y demuestra con **pruebas de permutación** que las coincidencias encontradas no
 |---|---|---|
 | 1 | Repositorio público | Este repo: código, [instrucciones de reproducción](#reproducir) y [declaración de uso de IA](#uso-de-herramientas-de-ia-declaración-obligatoria). Licencia [MIT](LICENSE). |
 | 2 | Demo en vivo | **https://pachacode.vercel.app** · API: https://pachacode-api.onrender.com/api |
-| 3 | Presentación (láminas con enlace abierto) | [Láminas (Google Drive)](https://docs.google.com/presentation/d/1zjqC3iqInPRhduXsfG9gTgwZDB6QMJih/edit?usp=sharing): 6 láminas de pitch y 3 de anexo para preguntas (modelo, Nivel 1 y mapa de procedencia). [Video de la plataforma (51 s)](https://drive.google.com/file/d/10zcXQtQTltKMqvYMHQuCnuKHMG2ayPkv/view?usp=sharing), incluido en la lámina 2. |
+| 3 | Presentación (láminas con enlace abierto) | [Láminas (Google Drive)](https://docs.google.com/presentation/d/1HeOLQFn8dKwVJaLjPtf4H0dbH1-ysZxh/edit?usp=sharing): 6 láminas de pitch y 2 de anexo para preguntas. [Video de la plataforma (51 s)](https://drive.google.com/file/d/10zcXQtQTltKMqvYMHQuCnuKHMG2ayPkv/view?usp=sharing), incluido en la lámina 2. |
 | 4 | Pitch en vivo | 3 min de exposición con el video de 50 s incluido, más preguntas, en español |
 | 5 | Uso del corpus | [`docs/USO_DEL_CORPUS.md`](docs/USO_DEL_CORPUS.md), con un resumen [más abajo](#uso-del-corpus) |
 | 6 | Pregunta respondida | **Principal: Nivel 2.** Secundarias: Niveles 1 y 3 (ver [Pregunta respondida](#pregunta-respondida)) |
