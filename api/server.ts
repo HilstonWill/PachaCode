@@ -150,7 +150,16 @@ const asyncRoute = (fn: (req: Request, res: Response) => unknown) => (req: Reque
 
 const app = express();
 app.disable('x-powered-by');
-app.use(cors());
+// El frontend oficial sólo corre en pachacode.vercel.app (más localhost para desarrollo).
+// Las llamadas sin cabecera Origin (curl, scripts, otros servidores) siguen permitidas: la API es pública.
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? 'https://pachacode.vercel.app')
+  .split(',').map((s) => s.trim()).filter(Boolean);
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin || ALLOWED_ORIGINS.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return cb(null, true);
+    cb(null, false);
+  },
+}));
 app.use(compression());
 app.use(express.json({ limit: '1mb' }));
 app.use((req, _res, next) => { if (req.path !== '/api/health') console.log(new Date().toISOString(), req.method, req.path); next(); });

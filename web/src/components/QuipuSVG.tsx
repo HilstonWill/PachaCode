@@ -99,7 +99,7 @@ export default function QuipuSVG(p: QuipuProps) {
   const len = p.len ?? (compact ? 70 : 270);
   const step = p.step ?? (compact ? 4.5 : 17);
   const s = compact ? 0.45 : 1;
-  const top = compact ? 8 : 46;
+  const top = compact ? 8 : 60;
   const [hover, setHover] = useState<{ i: number; x: number } | null>(null);
 
   const { pends, width, groupsX } = useMemo(() => {
@@ -141,7 +141,12 @@ export default function QuipuSVG(p: QuipuProps) {
   const total = p.rec.cords.filter((c) => c[0] === 1).length;
   const xOf = (i: number) => pends[i]?.x ?? 0;
 
-  const blockRect = (start: number, mid: number, end: number, sum: number, sub: number, label: string, cls: string) => {
+  // ancho aproximado de una etiqueta de bloque (px) para evitar que A y B se encimen
+  const labelW = (sum: number, sub: number) => `Bloque A · ${fmt(sum)} (${fmt(sub)} + ${fmt(sum - sub)})`.length * 6.4 + 10;
+  const raiseB = !!p.block && !compact &&
+    xOf(p.block.bStart) - xOf(p.block.aStart) < labelW(p.block.sumA, p.block.subA1);
+
+  const blockRect = (start: number, mid: number, end: number, sum: number, sub: number, label: string, cls: string, raise = false) => {
     if (start >= pends.length) return null;
     const e = Math.min(end, pends.length - 1);
     const x0 = xOf(start) - step / 2 - 2, x1 = xOf(e) + step / 2 + 2;
@@ -150,7 +155,7 @@ export default function QuipuSVG(p: QuipuProps) {
         <rect x={x0} y={top - (compact ? 4 : 30)} width={x1 - x0} height={len + (compact ? 8 : 36)} rx={compact ? 2 : 8} />
         {mid < e && <line x1={xOf(mid) + step / 2} x2={xOf(mid) + step / 2} y1={top + 4} y2={top + len} className="blk-mid" />}
         {!compact && (
-          <text x={x0 + 4} y={top - 14} className="blk-label">
+          <text x={x0 + 4} y={top - (raise ? 34 : 14)} className="blk-label">
             {label} · {fmt(sum)} <tspan className="blk-sub">({fmt(sub)} + {fmt(sum - sub)})</tspan>
           </text>
         )}
@@ -167,7 +172,7 @@ export default function QuipuSVG(p: QuipuProps) {
           <line key={k} x1={g.x0 - 4} x2={g.x1 + 4} y1={top - 8} y2={top - 8} className="group-tick" />
         ))}
         {p.block && blockRect(p.block.aStart, p.block.aMid, p.block.aEnd, p.block.sumA, p.block.subA1, 'Bloque A', 'a')}
-        {p.block && blockRect(p.block.bStart, p.block.bMid, p.block.bEnd, p.block.sumB, p.block.subB1, 'Bloque B', 'b')}
+        {p.block && blockRect(p.block.bStart, p.block.bMid, p.block.bEnd, p.block.sumB, p.block.subB1, 'Bloque B', 'b', raiseB)}
 
         {/* cuerda principal */}
         <path d={`M${compact ? 2 : 10},${top} L${width - (compact ? 2 : 10)},${top}`} className="primary" strokeWidth={compact ? 3 : 7} />

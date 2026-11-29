@@ -13,6 +13,8 @@ import Validacion from './pages/Validacion';
 import Mapa from './pages/Mapa';
 import Metodo from './pages/Metodo';
 import Laboratorio from './pages/Laboratorio';
+import ServerWake from './components/ServerWake';
+import { startWake } from './lib/apiStatus';
 
 const NAV: [string, string, string][] = [
   ['', 'Inicio', ''],
@@ -32,7 +34,7 @@ export default function App() {
   const [route] = useRoute();
   const page = route[0] ?? '';
 
-  useEffect(() => { loadData().then(setData).catch((e) => setErr(String(e))); }, []);
+  useEffect(() => { startWake(); loadData().then(setData).catch((e) => setErr(String(e))); }, []);
 
   if (err) return <div className="loading">Error cargando datos: {err}</div>;
   if (!data) return (
@@ -72,6 +74,7 @@ export default function App() {
           </nav>
         </header>
         <main key={page + route.join('/')}>{body}</main>
+        <ServerWake />
         <footer className="foot">
           <div className="tocapu" aria-hidden />
           <p>

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import QuipuSVG from '../components/QuipuSVG';
 import { ScoreRing, Radar } from '../components/Charts';
 import { fmt, fmtP, useData } from '../lib/data';
-import { analyzeLocal, analyzeRemote, API_URL, pingApi, toRecord } from '../lib/api';
+import { analyzeLocal, analyzeRemote, API_URL, toRecord } from '../lib/api';
+import { retryWake, useApiStatus } from '../lib/apiStatus';
 import type { AnalyzeResponse, UserCord } from '../lib/api';
 import { fichaHref } from '../lib/state';
 import type { Metrics } from '../engine/types';
@@ -63,30 +64,36 @@ export default function Laboratorio() {
   const [res, setRes] = useState<AnalyzeResponse | null>(null);
   const [source, setSource] = useState<'servidor' | 'navegador' | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [api, setApi] = useState<{ ok: boolean; ms: number } | null>(null);
   const [loadId, setLoadId] = useState('QU0479/KH0494');
   const [elapsed, setElapsed] = useState(0);
 
-  useEffect(() => { pingApi(6000).then(setApi); }, []);
+  const st = useApiStatus();
 
   const { cords, errors } = useMemo(() => parseCsv(text), [text]);
   const preview = useMemo(() => toRecord(cords), [cords]);
 
-  const run = async () => {
-    setLoading(true); setErr(null); setRes(null);
-    const t0 = performance.now();
-    try {
-      const r = await analyzeRemote(cords, perms, 20000);
-      setRes(r); setSource('servidor'); setApi({ ok: true, ms: Math.round(performance.now() - t0) });
-    } catch (e) {
-      if ((e as { fromServer?: boolean }).fromServer) { setErr((e as Error).message); setLoading(false); return; }
-      try {
-        setRes(analyzeLocal(data, cords, perms)); setSource('navegador'); setApi({ ok: false, ms: 0 });
-      } catch (e2) { setErr((e2 as Error).message); }
-    }
+  const runLocal = (t0: number) => {
+    try { setRes(analyzeLocal(data, cords, perms)); setSource('navegador'); }
+    catch (e2) { setErr((e2 as Error).message); }
     setElapsed(Math.round(performance.now() - t0));
     setLoading(false);
   };
+
+  const run = async (forceLocal = false) => {
+    setLoading(true); setErr(null); setRes(null);
+    const t0 = performance.now();
+    if (forceLocal || st.phase !== 'online') { setTimeout(() => runLocal(t0), 30); return; }
+    try {
+      const r = await analyzeRemote(cords, perms, 20000);
+      setRes(r); setSource('servidor');
+      setElapsed(Math.round(performance.now() - t0));
+      setLoading(false);
+    } catch (e) {
+      if ((e as { fromServer?: boolean }).fromServer) { setErr((e as Error).message); setLoading(false); return; }
+      runLocal(t0);
+    }
+  };
+  const waking = st.phase === 'waking' || st.phase === 'checking';
 
   const loadFicha = () => {
     const rec = data.byId.get(loadId.trim().toUpperCase());
@@ -111,9 +118,10 @@ export default function Laboratorio() {
           Escribe o pega las cuerdas de nivel 1 de un quipu (valor, color Ascher y grupo). El <b>backend de PachaCode</b> calcula su firma de Huánuco,
           su p-valor por permutación, su percentil en el corpus y sus <b>quipus hermanos</b>.
         </p>
-        <div className={`api-badge ${api?.ok ? 'ok' : api ? 'off' : ''}`}>
+        <div className={`api-badge ${st.phase === 'online' ? 'ok' : st.phase === 'offline' ? 'off' : ''}`}>
           <span className="api-dot" />
-          {api == null ? 'Comprobando servidor…' : api.ok ? `API en línea (${api.ms} ms)` : 'API dormida o no disponible: se calculará en tu navegador con el mismo motor'}
+          {st.phase === 'online' ? `API en línea (${st.ms} ms)` : st.phase === 'offline' ? 'API no disponible: se calculará en tu navegador con el mismo motor' : `Despertando el servidor gratuito (MVP en Render)… ${st.elapsed}s`}
+          {st.phase === 'offline' && <button className="btn ghost sm" onClick={retryWake}>Reintentar</button>}
           <a href={`${API_URL}/api`} target="_blank" rel="noreferrer">{API_URL.replace(/^https?:\/\//, '')}/api ↗</a>
         </div>
       </header>
@@ -137,11 +145,20 @@ export default function Laboratorio() {
                 {[200, 500, 1000, 2000].map((n) => <option key={n} value={n}>{fmt(n)}</option>)}
               </select>
             </label>
-            <button className="btn primary" disabled={loading || cords.length === 0 || errors.length > 0} onClick={run}>
-              {loading ? 'Analizando…' : `Analizar ${cords.length} cuerdas`}
+            <button className="btn primary" disabled={loading || waking || cords.length === 0 || errors.length > 0} onClick={() => run()}>
+              {loading ? 'Analizando…' : waking ? `Esperando al servidor… ${st.elapsed}s` : `Analizar ${cords.length} cuerdas`}
             </button>
           </div>
-          {loading && api?.ok === false && <p className="muted small">Si el servidor de Render estaba dormido, el primer arranque tarda hasta ~50 s; pasado el límite se usa el navegador.</p>}
+          {waking && (
+            <div className="lab-wait">
+              <div className="wake-bar"><span style={{ width: `${Math.min(100, (st.elapsed / 55) * 100)}%` }} /></div>
+              <p className="muted small">
+                Este MVP usa el <b>plan gratuito de Render</b>: el servidor se duerme sin uso y tarda ~50 s en despertar.
+                Si no quieres esperar, el mismo motor puede correr en tu navegador.
+              </p>
+              <button className="btn ghost sm" disabled={loading || cords.length === 0 || errors.length > 0} onClick={() => run(true)}>Calcular ya en mi navegador</button>
+            </div>
+          )}
         </div>
         <div className="card">
           <h2>Vista previa</h2>

@@ -3,5 +3,13 @@
   "outputDirectory": "web/dist",
   "installCommand": "echo skip",
   "framework": null,
-  "build": { "env": { "VITE_API_URL": "https://pachacode-api.onrender.com" } }
+  "build": { "env": { "VITE_API_URL": "https://pachacode-api.onrender.com" } },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "missing": [{ "type": "host", "value": "pachacode.vercel.app" }],
+      "destination": "https://pachacode.vercel.app/$1",
+      "permanent": false
+    }
+  ]
 }
