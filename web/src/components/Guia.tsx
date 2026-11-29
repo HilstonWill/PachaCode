@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { CSSProperties } from 'react';
 import { GUIAS, type Paso } from '../lib/guias';
 
-const OFF = 'pachacode-guia-off';
 const VISTA = (p: string) => `pachacode-guia-vista-${p || 'inicio'}`;
 export const abrirGuia = () => window.dispatchEvent(new Event('pachacode:guia'));
 
@@ -10,7 +9,10 @@ const leer = (k: string) => { try { return localStorage.getItem(k); } catch { re
 const guardar = (k: string) => { try { localStorage.setItem(k, '1'); } catch { /* modo privado */ } };
 
 function objetivo(p: Paso): HTMLElement | null {
-  if (p.sel) return document.querySelector<HTMLElement>(p.sel);
+  if (p.sel) { // el primero visible: en celular el menú está oculto y se usa su botón
+    const els = Array.from(document.querySelectorAll<HTMLElement>(p.sel));
+    return els.find((e) => e.getBoundingClientRect().width > 0) ?? null;
+  }
   if (p.h) {
     const h = Array.from(document.querySelectorAll<HTMLElement>('main h1, main h2'))
       .find((e) => (e.textContent ?? '').trim().startsWith(p.h!));
@@ -31,7 +33,7 @@ export default function Guia({ page }: { page: string }) {
   // primera visita a esta pantalla
   useEffect(() => {
     setI(null);
-    if (!pasos.length || leer(OFF) || leer(VISTA(page)) || window.location.hash.includes('glosario')) return;
+    if (!pasos.length || leer(VISTA(page)) || window.location.hash.includes('glosario')) return;
     const t = window.setTimeout(() => { guardar(VISTA(page)); setI(0); }, 1200);
     return () => window.clearTimeout(t);
   }, [page, pasos.length]);
@@ -54,13 +56,18 @@ export default function Guia({ page }: { page: string }) {
   useLayoutEffect(() => {
     if (i === null) return;
     const el = objetivo(pasos[i]);
-    if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (el) {
+      if (window.innerWidth < 700) { // celular: la parte explicada arriba, la tarjeta abajo
+        const top = el.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
     medir();
-    const t = window.setTimeout(medir, 450);
+    const t = window.setTimeout(medir, 450), t2 = window.setTimeout(medir, 1000);
     cardRef.current?.focus({ preventScroll: true });
     window.addEventListener('resize', medir);
     window.addEventListener('scroll', medir, true);
-    return () => { window.clearTimeout(t); window.removeEventListener('resize', medir); window.removeEventListener('scroll', medir, true); };
+    return () => { window.clearTimeout(t); window.clearTimeout(t2); window.removeEventListener('resize', medir); window.removeEventListener('scroll', medir, true); };
   }, [i, pasos, medir]);
 
   const cerrar = () => setI(null);
@@ -92,11 +99,17 @@ export default function Guia({ page }: { page: string }) {
     else style = { right: 24, bottom: 24, width: W }; // objetivo muy alto: esquina inferior derecha
   }
   const pad = 8;
+  // el marco no se mete bajo la barra superior fija
+  const barra = (document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + 4;
+  const luz = caja && (() => {
+    const top = Math.max(caja.y - pad, barra);
+    return { left: caja.x - pad, top, width: caja.w + pad * 2, height: Math.max(0, caja.y + caja.h + pad - top) };
+  })();
 
   return (
     <div className="guia" role="dialog" aria-modal="true" aria-labelledby="guia-t">
       {caja
-        ? <div className="guia-luz" style={{ left: caja.x - pad, top: caja.y - pad, width: caja.w + pad * 2, height: caja.h + pad * 2 }} />
+        ? <div className="guia-luz" style={luz ?? undefined} />
         : <div className="guia-velo" onClick={cerrar} />}
       <div className="guia-card" style={style} ref={cardRef} tabIndex={-1}>
         <div className="guia-bar"><i style={{ width: `${((i + 1) / pasos.length) * 100}%` }} /></div>
@@ -113,7 +126,7 @@ export default function Guia({ page }: { page: string }) {
             : <button className="btn ghost sm" onClick={() => setI(i - 1)}>Anterior</button>}
           <button className="btn primary sm" onClick={() => (ult ? cerrar() : setI(i + 1))}>{ult ? 'Listo' : i === 0 ? 'Empezar' : 'Siguiente'}</button>
         </div>
-        <button className="guia-off" onClick={() => { guardar(OFF); cerrar(); }}>No mostrar más las guías</button>
+        <p className="guia-tip">Puedes volver a verla con el botón «?» del menú.</p>
       </div>
     </div>
   );

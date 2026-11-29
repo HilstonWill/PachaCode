@@ -9,7 +9,7 @@ export const GUIAS: Record<string, Paso[]> = {
     { sel: '.historia', t: 'La historia del quipu', d: 'Una línea de tiempo de 1450 a 2026. Pulsa reproducir, cambia la velocidad o salta a cualquier año: cada escena muestra datos reales.' },
     { sel: '.stats', t: 'El corpus en cifras', d: 'Cuántos quipus y cuerdas analizamos, y cuántas mezclas hicimos para descartar la suerte.' },
     { sel: '.answers', t: 'Las tres respuestas', d: 'Nivel 1: cuántos se parecen. Nivel 2: los cinco mejores. Nivel 3: la prueba de que no es azar.' },
-    { sel: '#nav', t: 'El menú', d: 'Desde aquí vas a cada vista. En cualquier pantalla, el botón «?» de arriba repite su guía.' },
+    { sel: '#nav, .menu-btn', t: 'El menú', d: 'Desde aquí vas a cada vista. Cada pantalla tiene su propia guía, y el botón «?» de arriba la repite cuando quieras.' },
   ],
   modelo: [
     { h: 'El quipu de Huánuco', t: 'El modelo de 1549', d: 'La reconstrucción del quipu que registró los servicios de Huánuco al Inca. Es la referencia que buscamos en el corpus.' },
