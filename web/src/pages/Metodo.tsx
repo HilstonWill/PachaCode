@@ -10,10 +10,10 @@ export default function Metodo() {
   const nCords = corpus.reduce((a, r) => a + r.cords.length, 0);
   const nL1 = corpus.reduce((a, r) => a + r.cords.filter((x) => x[0] === 1).length, 0);
 
-  // #/metodo/glosario: baja directo al glosario (viene de los «?» de la plataforma)
+  // /metodo/glosario: baja directo al glosario (viene de los «?» de la plataforma)
   useEffect(() => {
-    if (!window.location.hash.includes('glosario')) return;
-    const t = window.setTimeout(() => document.getElementById('glosario')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 450);
+    if (!window.location.pathname.includes('glosario')) return;
+    const t = window.setTimeout(() => document.getElementById('glosario')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 800);
     return () => window.clearTimeout(t);
   }, []);
 

@@ -22,7 +22,7 @@ export default function Ficha({ id }: { id: string }) {
   const ref = useMemo(() => buildModelRef(data.model), [data.model]);
   const detail = useMemo(() => (rec ? analyzeL1(level1(rec.cords), ref, true) : null), [rec, ref]);
 
-  if (!rec || !res) return <div className="page"><h1>Ficha no encontrada</h1><a href="#/explorar">Volver al corpus</a></div>;
+  if (!rec || !res) return <div className="page"><h1>Ficha no encontrada</h1><a href="/explorar">Volver al corpus</a></div>;
 
   const rk = ranked.find((r) => r.id === id);
   const path = detail?.alignment ?? [];
@@ -34,7 +34,7 @@ export default function Ficha({ id }: { id: string }) {
 
   return (
     <div className="page">
-      <a href="#/explorar" className="back">← Corpus</a>
+      <a href="/explorar" className="back">← Corpus</a>
       <header className="ficha-h">
         <div>
           <p className="eyebrow">{rec.q} · ficha {rec.kh ?? rec.ri} · {rec.alias}</p>

@@ -31,13 +31,13 @@ export default function Term({ id, children }: { id: string; children: ReactNode
     <span className="term" ref={ref} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       {children}
       <button type="button" className="term-q" aria-label={`¿Qué es ${t.termino}?`} aria-describedby={open ? tipId : undefined}
-        aria-expanded={open} onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(!open); }}
+        aria-expanded={open} onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(true); }}
         onFocus={() => setOpen(true)}>?</button>
       {open && (
         <span className={`term-tip ${lado}`} role="tooltip" id={tipId}>
           <b>{t.termino}</b>
           <span>{t.simple}</span>
-          <a href="#/metodo/glosario" onClick={(e) => e.stopPropagation()}>Ver el glosario</a>
+          <a href="/metodo/glosario">Ver el glosario</a>
         </span>
       )}
     </span>

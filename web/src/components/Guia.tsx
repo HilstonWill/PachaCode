@@ -33,7 +33,7 @@ export default function Guia({ page }: { page: string }) {
   // primera visita a esta pantalla
   useEffect(() => {
     setI(null);
-    if (!pasos.length || leer(VISTA(page)) || window.location.hash.includes('glosario')) return;
+    if (!pasos.length || leer(VISTA(page)) || window.location.pathname.includes('glosario')) return;
     const t = window.setTimeout(() => { guardar(VISTA(page)); setI(0); }, 1200);
     return () => window.clearTimeout(t);
   }, [page, pasos.length]);

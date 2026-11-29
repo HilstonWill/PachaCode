@@ -187,7 +187,7 @@ export default function Historia() {
           </svg>
           <p className="hs-note">Superan {results.corpus.threshold} puntos: <b>{results.corpus.realAbove} fichas</b> con su orden real frente a <b>{fmt(results.corpus.nullAbove.reduce((x, y) => x + y, 0) / results.corpus.nullAbove.length, 1)}</b> en promedio con las cuerdas mezcladas.</p>
           <ol className="hs-top">
-            {top5.map((r, i) => <li key={r.id} style={{ animationDelay: `${600 + i * 180}ms` }}><a href={`#/ficha/${r.id}`}>{r.id}</a> <b>{fmt(r.score, 1)}</b></li>)}
+            {top5.map((r, i) => <li key={r.id} style={{ animationDelay: `${600 + i * 180}ms` }}><a href={`/ficha/${r.id}`}>{r.id}</a> <b>{fmt(r.score, 1)}</b></li>)}
           </ol>
         </div>
       ),
@@ -263,8 +263,8 @@ export default function Historia() {
             <span className="eyebrow">De 1450 a 2026</span>
             <p>Del quipu leído en 1549 a una firma computacional: <b>{sig} fichas</b> comparten su estructura y <b>5 candidatos</b> la representan mejor.</p>
             <div className="cta">
-              <a className="btn primary" href="#/top5">Ver los 5 candidatos</a>
-              <a className="btn" href="#/laboratorio">Trae tu quipu</a>
+              <a className="btn primary" href="/top5">Ver los 5 candidatos</a>
+              <a className="btn" href="/laboratorio">Trae tu quipu</a>
               <button className="btn ghost" onClick={() => { jump(0); setPlaying(true); }}>Ver de nuevo</button>
             </div>
           </div>

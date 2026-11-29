@@ -29,9 +29,9 @@ export default function Home() {
           </p>
         </div>
         <div className="cta">
-          <a className="btn primary" href="#/top5">Ver los 5 candidatos</a>
-          <a className="btn" href="#/modelo">Explorar el modelo</a>
-          <a className="btn ghost" href="#/validacion">¿Y si es casualidad?</a>
+          <a className="btn primary" href="/top5">Ver los 5 candidatos</a>
+          <a className="btn" href="/modelo">Explorar el modelo</a>
+          <a className="btn ghost" href="/validacion">¿Y si es casualidad?</a>
         </div>
       </section>
 
@@ -46,7 +46,7 @@ export default function Home() {
       </section>
 
       <section className="answers">
-        <a className="answer reveal" href="#/explorar">
+        <a className="answer reveal" href="/explorar">
           <span className="lvl">Nivel 1 · Reconocimiento</span>
           <h3>{sig.length} fichas compatibles</h3>
           <p>
@@ -54,7 +54,7 @@ export default function Home() {
             (FDR ≤ {Q_MAX * 100} %). Además se puntúan y se ordenan las {fmt(results.corpus.evaluable)} fichas evaluables.
           </p>
         </a>
-        <a className="answer reveal" href="#/top5">
+        <a className="answer reveal" href="/top5">
           <span className="lvl">Nivel 2 · Representatividad</span>
           <h3>5 candidatos con evidencia</h3>
           <ol>
@@ -64,7 +64,7 @@ export default function Home() {
             })}
           </ol>
         </a>
-        <a className="answer reveal" href="#/validacion">
+        <a className="answer reveal" href="/validacion">
           <span className="lvl">Nivel 3 · Validación</span>
           <h3>{results.corpus.realAbove} vs {fmt(nullMean, 1)}</h3>
           <p>
