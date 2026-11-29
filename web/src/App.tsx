@@ -12,6 +12,7 @@ import Top5 from './pages/Top5';
 import Validacion from './pages/Validacion';
 import Mapa from './pages/Mapa';
 import Metodo from './pages/Metodo';
+import Laboratorio from './pages/Laboratorio';
 
 const NAV: [string, string, string][] = [
   ['', 'Inicio', ''],
@@ -19,6 +20,7 @@ const NAV: [string, string, string][] = [
   ['explorar', 'Corpus', 'Nivel 1'],
   ['top5', 'Top 5', 'Nivel 2'],
   ['validacion', 'Validación', 'Nivel 3'],
+  ['laboratorio', 'Trae tu quipu', 'API'],
   ['mapa', 'Mapa', ''],
   ['metodo', 'Método', ''],
 ];
@@ -49,6 +51,7 @@ export default function App() {
     case 'validacion': body = <Validacion />; break;
     case 'mapa': body = <Mapa />; break;
     case 'metodo': body = <Metodo />; break;
+    case 'laboratorio': body = <Laboratorio />; break;
     default: body = <Home />;
   }
 

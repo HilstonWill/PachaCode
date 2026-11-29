@@ -1,6 +1,6 @@
 import type { QRecord, RecordResult } from '../engine/types';
 import { colorRoles, level1 } from '../engine/signature';
-import { fmt } from './data';
+import { fmt } from './format';
 
 export interface Evidence { kind: 'num' | 'color' | 'pos' | 'struct' | 'missing'; text: string }
 

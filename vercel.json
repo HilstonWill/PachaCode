@@ -2,5 +2,6 @@
   "buildCommand": "cd web && npm install && npm run build",
   "outputDirectory": "web/dist",
   "installCommand": "echo skip",
-  "framework": null
+  "framework": null,
+  "build": { "env": { "VITE_API_URL": "https://pachacode-api.onrender.com" } }
 }

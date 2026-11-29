@@ -16,6 +16,41 @@ y demuestra con **pruebas de permutación** que las coincidencias encontradas no
 
 **Pregunta principal declarada:** Nivel 2. También responde los niveles 1 y 3.
 
+## Arquitectura
+
+```
+┌──────────────────────────┐   REST/JSON   ┌───────────────────────────────┐
+│ Frontend · Vercel        │ ────────────▶ │ Backend · Render (Node/Express)│
+│ React + Vite + TS (web/) │               │ api/server.ts                  │
+│ Web Worker de permutación│ ◀──────────── │ mismo motor: web/src/engine    │
+└──────────────────────────┘   fallback    └───────────────────────────────┘
+          ▲  si la API no responde, se calcula en el navegador con el mismo motor
+          │
+ pipeline/export_corpus.py (Python) → web/public/data/*.json ← web/scripts/analyze.ts (Node)
+```
+
+El backend **no duplica lógica**: importa el mismo motor TypeScript que genera `results.json`. Por eso la API, el análisis reproducible y el navegador dan resultados idénticos.
+
+### API (`api/`)
+| Método | Ruta | Qué devuelve |
+|---|---|---|
+| GET | `/api` | índice de endpoints |
+| GET | `/api/health` | estado |
+| GET | `/api/stats` | corpus, validación y controles |
+| GET | `/api/modelo` | modelo de Huánuco, servicios de 1549 y firma de referencia |
+| GET | `/api/metricas` | las 16 métricas y sus pesos |
+| GET | `/api/fichas?q=&compatibles=1&orden=puntaje\|p\|cuerdas&limit=&offset=` | ranking/listado |
+| GET | `/api/fichas/:qu/:kh` | detalle, evidencia y alineamiento con Huánuco |
+| GET | `/api/fichas/:qu/:kh/similares` | fichas con firma más parecida |
+| GET | `/api/top5` | Top 5 (Nivel 2) |
+| POST | `/api/ranking` | `{pesos}` → ranking y Top 5 con pesos propios |
+| POST | `/api/permutacion` | `{id, permutaciones≤5000, pesos?, semilla?}` → p, z, histograma nulo |
+| POST | `/api/analizar` | `{cuerdas:[{valor,color,grupo,subsidiarias?}]}` → firma, p, percentil y **quipus hermanos** de un quipu nuevo |
+
+```bash
+cd api && npm install && npm start      # http://localhost:8787/api
+```
+
 ## Qué hace la app (`web/`)
 
 - **Modelo Huánuco:** quipu interactivo con las 26 cuerdas, sus colores Ascher reales y los nudos dibujados según el sistema decimal posicional. Cada cuerda lleva la cita de la visita de 1549 y se muestran los bloques estatal (800 + 700) y local (800 + 580).
@@ -23,6 +58,7 @@ y demuestra con **pruebas de permutación** que las coincidencias encontradas no
 - **Ficha / Comparador:** Huánuco frente al candidato con los bloques detectados, el par de cierre y el alineamiento de roles cromáticos. Incluye radar de 16 métricas, evidencia para el arqueólogo y una **prueba de permutación en vivo** (Web Worker) de 1 000 o 5 000 mezclas.
 - **Top 5 (Nivel 2):** candidatos con evidencia, un **laboratorio de pesos** que recalcula el ranking al instante y una **prueba de robustez** que perturba los pesos 1 000 veces.
 - **Validación (Nivel 3):** permutación del corpus completo, distribución de p-valores, control positivo, control negativo sintético y la lista de límites.
+- **Trae tu quipu (API):** pega las cuerdas de cualquier quipu y el backend calcula su firma, su p-valor, su percentil en el corpus y sus quipus hermanos.
 - **Mapa:** procedencia de las fichas y de los candidatos compatibles.
 - **Método:** fórmulas, pesos, uso del corpus y cómo reproducir.
 
@@ -67,9 +103,9 @@ npm run dev        # o: npm run build && npm run preview
 Los SQLite y CSV oficiales no se versionan (ver `.gitignore`). Se descargan de los materiales del evento o de
 [open-quipu/quipus](https://github.com/open-quipu/quipus). El JSON derivado que usa la app está en `web/public/data/`.
 
-### Despliegue en Vercel
-
-Importa el repositorio en Vercel. `vercel.json` ya define el build (`web/`) y la carpeta de salida (`web/dist`).
+### Despliegue
+- **Backend → Render:** `render.yaml` (Blueprint) crea el servicio `pachacode-api` (Node, `rootDir: api`, health check `/api/health`).
+- **Frontend → Vercel:** `vercel.json` compila `web/` y apunta `VITE_API_URL` a `https://pachacode-api.onrender.com`. Si Render asigna otra URL, cambia esa variable.
 
 ## Estructura
 
@@ -80,7 +116,9 @@ web/src/engine/run.ts       Análisis completo: p, q (BH), controles positivo/ne
 web/scripts/analyze.ts      CLI reproducible → web/public/data/results.json
 web/src/worker/             Prueba de permutación en vivo (Web Worker)
 web/src/components/         QuipuSVG (render de quipus), gráficos SVG
-web/src/pages/              Inicio, Modelo, Corpus, Ficha, Top 5, Validación, Mapa, Método
+web/src/pages/              Inicio, Modelo, Corpus, Ficha, Top 5, Validación, Trae tu quipu, Mapa, Método
+api/server.ts               Backend REST (Express) sobre el mismo motor
+render.yaml / vercel.json   Despliegue
 docs/USO_DEL_CORPUS.md      Entregable «Uso del corpus»
 ```
 
@@ -90,6 +128,7 @@ Usamos **Claude Code (Anthropic, Claude Opus)** como asistente de programación 
 - el andamiaje de la app React + Vite + TypeScript y el componente de dibujo de quipus en SVG;
 - el motor de métricas, el alineamiento, la búsqueda de bloques y las pruebas de permutación (TypeScript);
 - el exportador en Python;
+- el backend REST (Express) y su despliegue (Render/Vercel);
 - los textos de la interfaz y de esta documentación.
 
 El equipo definió el enfoque (firma de 16 métricas, protocolo de permutación de las bases, regla del Top 5), revisó el código y puede explicar cada módulo.
