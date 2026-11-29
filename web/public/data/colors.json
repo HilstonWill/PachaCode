@@ -1,0 +1,514 @@
+{
+"0B": {
+"name": "moderate olive brown",
+"rgb": [
+100,
+64,
+15
+]
+},
+"0D": {
+"name": "dark grayish olive green",
+"rgb": [
+39,
+38,
+26
+]
+},
+"0G": {
+"name": "light grayish olive",
+"rgb": [
+139,
+115,
+75
+]
+},
+"0K": {
+"name": "olive black",
+"rgb": [
+18,
+25,
+16
+]
+},
+"0L": {
+"name": "dark grayish olive",
+"rgb": [
+43,
+37,
+23
+]
+},
+"0R": {
+"name": "deep orange",
+"rgb": [
+195,
+77,
+10
+]
+},
+"0Y": {
+"name": "dark orange yellow",
+"rgb": [
+195,
+118,
+41
+]
+},
+"AB": {
+"name": "light brown",
+"rgb": [
+168,
+101,
+64
+]
+},
+"B": {
+"name": "moderate yellowish brown",
+"rgb": [
+125,
+81,
+45
+]
+},
+"BB": {
+"name": "dark yellowish brown",
+"rgb": [
+63,
+37,
+18
+]
+},
+"BD": {
+"name": "dark grayish yellowish brown",
+"rgb": [
+61,
+43,
+31
+]
+},
+"BG": {
+"name": "grayish blue",
+"rgb": [
+74,
+84,
+92
+]
+},
+"BL": {
+"name": "pale blue",
+"rgb": [
+145,
+145,
+146
+]
+},
+"BS": {
+"name": "strong brown",
+"rgb": [
+117,
+51,
+19
+]
+},
+"BY": {
+"name": "light grayish yellowish brown",
+"rgb": [
+180,
+135,
+100
+]
+},
+"CB": {
+"name": "dark grayish brown",
+"rgb": [
+50,
+34,
+26
+]
+},
+"D0": {
+"name": "dark olive",
+"rgb": [
+54,
+44,
+18
+]
+},
+"DB": {
+"name": "deep brown",
+"rgb": [
+77,
+34,
+14
+]
+},
+"DG": {
+"name": "dark olive green",
+"rgb": [
+35,
+44,
+22
+]
+},
+"EB": {
+"name": "grayish yellowish brown",
+"rgb": [
+120,
+88,
+64
+]
+},
+"FB": {
+"name": "brownish black",
+"rgb": [
+20,
+15,
+11
+]
+},
+"FR": {
+"name": "strong reddish brown",
+"rgb": [
+127,
+24,
+13
+]
+},
+"G": {
+"name": "grayish olive green",
+"rgb": [
+72,
+68,
+45
+]
+},
+"G0": {
+"name": "grayish olive",
+"rgb": [
+82,
+68,
+44
+]
+},
+"GA": {
+"name": "brownish gray",
+"rgb": [
+80,
+61,
+51
+]
+},
+"GB": {
+"name": "light grayish reddish brown",
+"rgb": [
+150,
+106,
+87
+]
+},
+"GG": {
+"name": "grayish green",
+"rgb": [
+87,
+94,
+78
+]
+},
+"GL": {
+"name": "moderate greenish blue",
+"rgb": [
+48,
+98,
+107
+]
+},
+"GR": {
+"name": "dark green",
+"rgb": [
+73,
+66,
+61
+]
+},
+"GY": {
+"name": "olive gray",
+"rgb": [
+77,
+66,
+52
+]
+},
+"HB": {
+"name": "grayish brown",
+"rgb": [
+90,
+61,
+48
+]
+},
+"KB": {
+"name": "dark brown",
+"rgb": [
+56,
+23,
+12
+]
+},
+"KG": {
+"name": "dark greenish gray",
+"rgb": [
+69,
+67,
+59
+]
+},
+"LA": {
+"name": "bluish gray",
+"rgb": [
+125,
+116,
+109
+]
+},
+"LB": {
+"name": "deep yellowish brown",
+"rgb": [
+89,
+51,
+21
+]
+},
+"LC": {
+"name": "dark grayish blue",
+"rgb": [
+44,
+51,
+55
+]
+},
+"LD": {
+"name": "dark bluish gray",
+"rgb": [
+70,
+69,
+68
+]
+},
+"LG": {
+"name": "light greenish gray",
+"rgb": [
+186,
+175,
+150
+]
+},
+"LK": {
+"name": "black",
+"rgb": [
+19,
+19,
+19
+]
+},
+"MB": {
+"name": "moderate brown",
+"rgb": [
+103,
+57,
+35
+]
+},
+"MG": {
+"name": "medium gray",
+"rgb": [
+129,
+112,
+102
+]
+},
+"NB": {
+"name": "strong yellowish brown",
+"rgb": [
+149,
+80,
+12
+]
+},
+"PB": {
+"name": "deep blue",
+"rgb": [
+0,
+47,
+85
+]
+},
+"PG": {
+"name": "pale green",
+"rgb": [
+141,
+145,
+122
+]
+},
+"PK": {
+"name": "unknown Urton color",
+"rgb": [
+238,
+144,
+134
+]
+},
+"PR": {
+"name": "deep reddish brown",
+"rgb": [
+73,
+0,
+5
+]
+},
+"R": {
+"name": "dark reddish orange",
+"rgb": [
+155,
+47,
+31
+]
+},
+"R0": {
+"name": "gray reddish orange",
+"rgb": [
+184,
+93,
+67
+]
+},
+"RB": {
+"name": "moderate reddish brown",
+"rgb": [
+113,
+47,
+38
+]
+},
+"RD": {
+"name": "grayish reddish brown",
+"rgb": [
+94,
+56,
+48
+]
+},
+"RG": {
+"name": "greenish gray",
+"rgb": [
+122,
+118,
+102
+]
+},
+"RL": {
+"name": "light reddish brown",
+"rgb": [
+170,
+102,
+81
+]
+},
+"RM": {
+"name": "moderate red",
+"rgb": [
+171,
+52,
+58
+]
+},
+"SB": {
+"name": "brownish orange",
+"rgb": [
+177,
+81,
+36
+]
+},
+"SR": {
+"name": "strong red",
+"rgb": [
+191,
+34,
+51
+]
+},
+"SY": {
+"name": "strong yellow",
+"rgb": [
+229,
+158,
+31
+]
+},
+"TG": {
+"name": "dark bluish green",
+"rgb": [
+1,
+58,
+51
+]
+},
+"VB": {
+"name": "vivid dark greenish blue",
+"rgb": [
+2,
+32,
+39
+]
+},
+"VG": {
+"name": "vivid dark green",
+"rgb": [
+22,
+37,
+28
+]
+},
+"VR": {
+"name": "vivid deep red",
+"rgb": [
+79,
+0,
+20
+]
+},
+"W": {
+"name": "white",
+"rgb": [
+244,
+244,
+244
+]
+},
+"YB": {
+"name": "light yellowish brown",
+"rgb": [
+187,
+139,
+84
+]
+},
+"YG": {
+"name": "dark grayish green",
+"rgb": [
+49,
+56,
+48
+]
+},
+"YY": {
+"name": "pale yellow",
+"rgb": [
+255,
+219,
+139
+]
+}
+}

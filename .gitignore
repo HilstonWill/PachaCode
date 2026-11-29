@@ -1,0 +1,12 @@
+# Datos oficiales del evento (no se redistribuyen)
+recursos/
+archivos-de-fichas/
+*.sqlite
+*.xlsx
+
+node_modules/
+web/dist/
+web/node_modules/
+.vercel
+.DS_Store
+__pycache__/
