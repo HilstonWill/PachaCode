@@ -7,6 +7,7 @@ import { fichaHref, isDefault, P_MAX, Q_MAX, rankAll, selectTop5, useRanking, us
 import type { Weights } from '../lib/state';
 import { DEFAULT_WEIGHTS, METRIC_INFO, METRIC_KEYS, mulberry32 } from '../engine/signature';
 import type { MetricKey } from '../engine/types';
+import Term from '../components/Term';
 
 const PRESETS: [string, (k: MetricKey) => number][] = [
   ['Por defecto', (k) => DEFAULT_WEIGHTS[k]],
@@ -61,9 +62,9 @@ export default function Top5() {
                 </div>
                 <ScoreRing value={r.score} size={84} />
                 <div className="kv small">
-                  <span>p</span><b>{fmtP(r.p)}</b>
-                  <span>q</span><b>{fmtP(r.q)}</b>
-                  <span>z</span><b>{fmt(r.z, 1)}</b>
+                  <span><Term id="p">p</Term></span><b>{fmtP(r.p)}</b>
+                  <span><Term id="q">q</Term></span><b>{fmtP(r.q)}</b>
+                  <span><Term id="z">z</Term></span><b>{fmt(r.z, 1)}</b>
                 </div>
               </div>
               <div className="scroll-x"><QuipuSVG rec={rec} len={150} step={14} block={r.block} closing={r.closing} animate /></div>

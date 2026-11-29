@@ -14,6 +14,7 @@ import Mapa from './pages/Mapa';
 import Metodo from './pages/Metodo';
 import Laboratorio from './pages/Laboratorio';
 import ServerWake from './components/ServerWake';
+import Guia, { abrirGuia } from './components/Guia';
 import { startWake } from './lib/apiStatus';
 
 const NAV: [string, string, string][] = [
@@ -67,6 +68,7 @@ export default function App() {
             <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden><path d="M8 16h48" stroke="#e8b04a" strokeWidth="5" strokeLinecap="round" /><g strokeWidth="4" strokeLinecap="round"><path d="M16 16v38" stroke="#f4f0e6" /><path d="M26 16v30" stroke="#a8653f" /><path d="M36 16v40" stroke="#c8402c" /><path d="M46 16v26" stroke="#f4f0e6" /></g><g fill="#e8b04a"><circle cx="16" cy="30" r="3" /><circle cx="36" cy="26" r="3" /><circle cx="36" cy="34" r="3" /><circle cx="46" cy="30" r="3" /></g></svg>
             <span>Pacha<b>Code</b></span>
           </a>
+          <button className="guia-btn" onClick={abrirGuia} aria-label="Guía de esta pantalla" title="Guía de esta pantalla">?</button>
           <button className="menu-btn" aria-expanded={menu} aria-controls="nav" aria-label="Menú" onClick={() => setMenu(!menu)}>
             <span /><span /><span />
           </button>
@@ -80,11 +82,12 @@ export default function App() {
         </header>
         <main key={page + route.join('/')}>{body}</main>
         <ServerWake />
+        <Guia page={page} />
         <footer className="foot">
           <div className="tocapu" aria-hidden />
           <p>
             PachaCode · Hackatón Global del Quipu 2026 · Datos: Open Quipu (MIT), basado en Open Khipu Repository 2.1.0 ·
-            Modelo etnohistórico: Alejo Rojas. Una coincidencia es evidencia de estructura compatible, <b>no una traducción</b>.
+            Modelo etnohistórico: Alejo Rojas. Una coincidencia es evidencia de estructura compatible, <b>no una traducción</b>. · <a href="#/metodo/glosario">¿Qué significan los términos?</a>
           </p>
         </footer>
       </WeightsCtx.Provider>

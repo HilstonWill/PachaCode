@@ -90,6 +90,8 @@ Resumen; el detalle está en [`docs/USO_DEL_CORPUS.md`](docs/USO_DEL_CORPUS.md).
 - **Trae tu quipu:** pega las cuerdas de cualquier quipu y obtén su firma, su p, su percentil y sus «quipus hermanos».
 - **Mapa y Método:** procedencias, fórmulas, pesos y reproducción.
 
+- **Guía y glosario:** cada pantalla tiene un recorrido guiado (botón «?» del menú) que explica qué muestra cada parte y para qué sirve. Los términos técnicos (p, q, z, percentil…) llevan un «?» con su explicación en palabras simples, y el glosario completo está en Método.
+
 La interfaz funciona en celulares (menú compacto, quipus y gráficas que se ajustan al ancho) y respeta la preferencia de «reducir movimiento».
 
 ## La firma (16 métricas, cada una de 0 a 1 frente al modelo)

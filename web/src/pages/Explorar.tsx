@@ -3,6 +3,7 @@ import QuipuSVG from '../components/QuipuSVG';
 import { fmt, fmtP, useData } from '../lib/data';
 import { fichaHref, go, isDefault, P_MAX, Q_MAX, useRanking, useWeights } from '../lib/state';
 import type { Ranked } from '../lib/state';
+import Term from '../components/Term';
 
 function Volcano({ rows }: { rows: Ranked[] }) {
   const W = 760, H = 300, pad = { l: 44, r: 16, t: 16, b: 38 };
@@ -83,7 +84,7 @@ export default function Explorar() {
 
       <div className="toolbar">
         <input placeholder="Buscar QU, KH, procedencia, museo…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
-        <label className="toggle"><input type="checkbox" checked={onlySig} onChange={(e) => { setOnlySig(e.target.checked); setPage(0); }} /> Sólo compatibles (q ≤ {Q_MAX})</label>
+        <label className="toggle"><input type="checkbox" checked={onlySig} onChange={(e) => { setOnlySig(e.target.checked); setPage(0); }} /> Sólo compatibles (<Term id="q">q</Term> ≤ {Q_MAX})</label>
         <select value={sort} onChange={(e) => setSort(e.target.value as 'score')}>
           <option value="score">Ordenar por puntaje</option>
           <option value="p">Ordenar por p-valor</option>

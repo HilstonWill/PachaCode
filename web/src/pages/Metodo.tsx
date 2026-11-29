@@ -1,12 +1,21 @@
 import { AXIS_COLOR } from '../components/Charts';
 import { DEFAULT_WEIGHTS, METRIC_INFO, METRIC_KEYS } from '../engine/signature';
+import { useEffect } from 'react';
 import { fmt, useData } from '../lib/data';
+import { GLOSARIO } from '../lib/glosario';
 
 export default function Metodo() {
   const { results, corpus } = useData();
   const c = results.corpus;
   const nCords = corpus.reduce((a, r) => a + r.cords.length, 0);
   const nL1 = corpus.reduce((a, r) => a + r.cords.filter((x) => x[0] === 1).length, 0);
+
+  // #/metodo/glosario: baja directo al glosario (viene de los «?» de la plataforma)
+  useEffect(() => {
+    if (!window.location.hash.includes('glosario')) return;
+    const t = window.setTimeout(() => document.getElementById('glosario')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 450);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <div className="page">
@@ -77,6 +86,21 @@ export default function Metodo() {
 cd web && npm install
 npm run analyze -- ${results.permutations}   # escribe results.json
 npm run dev`}</pre>
+        </div>
+      </div>
+
+      <div className="card" id="glosario">
+        <h2>Glosario</h2>
+        <p className="muted">Los términos técnicos de la plataforma, en palabras simples. En cada vista, el «?» junto a un término muestra esta misma explicación.</p>
+        <div className="scroll-x">
+          <table className="tbl glos">
+            <thead><tr><th>Término</th><th>Qué significa</th><th>Ejemplo en PachaCode</th></tr></thead>
+            <tbody>
+              {GLOSARIO.map((g) => (
+                <tr key={g.id}><td><b>{g.termino}</b></td><td>{g.simple}</td><td className="muted">{g.ejemplo}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
 

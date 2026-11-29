@@ -220,3 +220,47 @@
   .wake { right: 10px; left: 10px; bottom: 10px; width: auto; }
   .q-tip { width: 220px; }
 }
+
+/* ---------- glosario: «?» junto a los términos técnicos ---------- */
+.term { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.term-q { width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 1px solid rgba(232,176,74,.55); background: rgba(232,176,74,.12); color: var(--gold); font: 700 11px/1 var(--sans, Inter, sans-serif); cursor: help; flex: none; }
+.term-q:hover, .term-q:focus-visible, .term-q[aria-expanded="true"] { background: var(--gold); color: #1a130e; outline: none; }
+.term-tip { position: absolute; z-index: 1200; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: min(300px, 80vw); display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 14px; background: #2a1f17; border: 1px solid rgba(232,176,74,.35); box-shadow: 0 18px 40px rgba(0,0,0,.5); color: var(--ink); font: 400 13px/1.45 var(--sans, Inter, sans-serif); text-align: left; white-space: normal; animation: fade .18s both; }
+.term-tip b { color: var(--gold); font-size: 13px; }
+.term-tip a { font-size: 12px; font-weight: 600; }
+.glos td { vertical-align: top; }
+.glos td:first-child { white-space: nowrap; }
+
+/* ---------- guía de cada pantalla ---------- */
+.guia-btn { order: 2; margin-left: auto; width: 38px; height: 38px; flex: none; border-radius: 50%; border: 1px solid rgba(232,176,74,.45); background: rgba(232,176,74,.1); color: var(--gold); font: 700 17px var(--serif); cursor: pointer; }
+.guia-btn:hover, .guia-btn:focus-visible { background: var(--gold); color: #1a130e; outline: none; }
+.topbar nav { order: 1; }
+.guia { position: fixed; inset: 0; z-index: 2000; pointer-events: none; }
+.guia-velo { position: fixed; inset: 0; background: rgba(8,5,3,.62); pointer-events: auto; animation: fade .2s both; }
+.guia-luz { position: fixed; border-radius: 16px; box-shadow: 0 0 0 3px var(--gold), 0 0 0 9999px rgba(8,5,3,.62); transition: left .35s, top .35s, width .35s, height .35s; }
+.guia-card { position: fixed; pointer-events: auto; padding: 18px 20px 14px; border-radius: 18px; background: #241a13; border: 1px solid rgba(232,176,74,.35); box-shadow: 0 24px 60px rgba(0,0,0,.6); color: var(--ink); animation: fade .25s both; outline: none; }
+.guia-bar { height: 4px; border-radius: 2px; background: rgba(232,176,74,.15); margin: -6px 0 12px; overflow: hidden; }
+.guia-bar i { display: block; height: 100%; background: var(--gold); transition: width .3s; }
+.guia-h { display: flex; align-items: center; justify-content: space-between; }
+.guia-n { font: 700 11px var(--sans, Inter, sans-serif); letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.guia-x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; }
+.guia-card h3 { margin: 8px 0 6px; font: 600 20px var(--serif); }
+.guia-card p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #d6c8b2; }
+.guia-dots { display: flex; gap: 5px; justify-content: center; margin-bottom: 12px; }
+.guia-dots span { width: 6px; height: 6px; border-radius: 3px; background: rgba(243,233,215,.25); transition: width .25s; }
+.guia-dots span.on { width: 18px; background: var(--gold); }
+.guia-btns { display: flex; justify-content: space-between; gap: 10px; }
+.guia-off { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
+@media (max-width: 960px) {
+  .guia-btn { order: 0; margin-left: auto; }
+  .menu-btn { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .guia-luz { transition: none; } }
+.term-tip.below { bottom: auto; top: calc(100% + 10px); }
+.term-tip.right { left: auto; right: -8px; transform: none; }
+.term-tip.left { left: -8px; transform: none; }
+.term-tip::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
+.term-tip.below::after { top: auto; bottom: 100%; }
+#glosario { scroll-margin-top: 84px; }
+.term-tip, .term-tip * { text-align: left; justify-self: start; }
+.term-tip { align-items: flex-start; }

@@ -7,6 +7,7 @@ import { retryWake, useApiStatus } from '../lib/apiStatus';
 import type { AnalyzeResponse, UserCord } from '../lib/api';
 import { fichaHref } from '../lib/state';
 import type { Metrics } from '../engine/types';
+import Term from '../components/Term';
 
 const HUANUCO_CSV = `# valor, color, grupo   (vacío = sin valor; nunca es cero)
 400, W, 1
@@ -174,7 +175,7 @@ export default function Laboratorio() {
           <div className="grid3">
             <div className="card center">
               <ScoreRing value={res.puntaje} size={140} label="firma" />
-              <p>Percentil <b>{fmt(res.percentilEnCorpus, 1)}</b> del corpus</p>
+              <p><Term id="percentil">Percentil</Term> <b>{fmt(res.percentilEnCorpus, 1)}</b> del corpus</p>
             </div>
             <div className="card">
               <h2>¿Es azar?</h2>
@@ -185,9 +186,9 @@ export default function Laboratorio() {
                 <b className="mini-real" style={{ left: `${Math.min(100, Math.max(0, ((res.puntaje - res.permutacion.histograma[0].desde) / (res.permutacion.histograma[res.permutacion.histograma.length - 1].hasta - res.permutacion.histograma[0].desde)) * 100))}%` }} />
               </div>
               <div className="kv small">
-                <span>p ({fmt(res.permutacion.permutaciones)} mezclas)</span><b>{fmtP(res.permutacion.p)}</b>
-                <span>media nula</span><b>{fmt(res.permutacion.mediaNula, 1)} ± {fmt(res.permutacion.sdNula, 1)}</b>
-                <span>z</span><b>{fmt(res.permutacion.z ?? 0, 2)}</b>
+                <span><Term id="p">p ({fmt(res.permutacion.permutaciones)} mezclas)</Term></span><b>{fmtP(res.permutacion.p)}</b>
+                <span><Term id="media">media nula</Term></span><b>{fmt(res.permutacion.mediaNula, 1)} ± {fmt(res.permutacion.sdNula, 1)}</b>
+                <span><Term id="z">z</Term></span><b>{fmt(res.permutacion.z ?? 0, 2)}</b>
               </div>
             </div>
             <div className="card center">

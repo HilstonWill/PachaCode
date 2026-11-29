@@ -7,6 +7,7 @@ import { useRanking, useWeights, Q_MAX } from '../lib/state';
 import { analyzeL1, buildModelRef, level1 } from '../engine/signature';
 import { evidenceFor } from '../lib/evidence';
 import { SERVICES } from '../lib/huanuco';
+import Term from '../components/Term';
 // Fichas sin página en el catálogo de la Khipu Field Guide (comprobado el 2026-11-29).
 const KFG_SIN_PAGINA = new Set(['KH0483']);
 
@@ -55,10 +56,10 @@ export default function Ficha({ id }: { id: string }) {
           <div className="ficha-score">
             <ScoreRing value={rk.score} size={120} label="firma" />
             <div className="kv small">
-              <span>p (permutación)</span><b>{fmtP(res.p)}</b>
-              <span>q (FDR)</span><b>{fmtP(res.q)}</b>
-              <span>z frente al azar</span><b>{fmt(res.z, 2)}</b>
-              <span>media nula</span><b>{fmt(res.nullMean, 1)}</b>
+              <span><Term id="p">p (permutación)</Term></span><b>{fmtP(res.p)}</b>
+              <span><Term id="q">q (FDR)</Term></span><b>{fmtP(res.q)}</b>
+              <span><Term id="z">z frente al azar</Term></span><b>{fmt(res.z, 2)}</b>
+              <span><Term id="media">media nula</Term></span><b>{fmt(res.nullMean, 1)}</b>
             </div>
           </div>
         )}
