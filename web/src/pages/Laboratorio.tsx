@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import QuipuSVG from '../components/QuipuSVG';
 import { ScoreRing, Radar } from '../components/Charts';
 import { fmt, fmtP, useData } from '../lib/data';
@@ -52,6 +52,42 @@ function parseCsv(text: string): { cords: UserCord[]; errors: string[] } {
   return { cords, errors };
 }
 
+/** Lee un CSV subido por el usuario y lo convierte al formato del cuadro «valor, color, grupo».
+ *  Acepta coma, punto y coma o tabulador; encabezados en español o inglés; si hay columna de nivel, usa solo el nivel 1. */
+function importarCsv(raw: string): { text: string; n: number; aviso: string | null } {
+  const lineas = raw.replace(/^﻿/, '').split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith('#'));
+  if (!lineas.length) throw new Error('El archivo está vacío.');
+  const muestra = lineas.slice(0, 5).join('\n');
+  const sep = [',', ';', '\t'].map((s) => ({ s, n: muestra.split(s).length })).sort((a, b) => b.n - a.n)[0].s;
+  const celdas = (l: string) => l.split(sep).map((c) => c.trim().replace(/^"(.*)"$/, '$1').trim());
+  let filas = lineas.map(celdas);
+  let iV = 0, iC = 1, iG = 2, iN = -1;
+  const cab = filas[0].map((c) => c.toLowerCase());
+  // cabecera: la primera celda no es un número ni está vacía (una fila de datos empieza por un valor)
+  const esCabecera = cab[0] !== '' && !/^-?\d/.test(cab[0]) && cab.some((c) => /[a-záéíóú]{3,}/.test(c));
+  if (esCabecera) {
+    const busca = (re: RegExp) => cab.findIndex((c) => re.test(c));
+    const v = busca(/valor|value|nudo|knot|total/), c = busca(/colou?r/), g = busca(/grupo|group|grp/), n = busca(/nivel|level/);
+    if (v < 0) throw new Error('No encontré la columna de valor (valor / value).');
+    iV = v; iC = c; iG = g; iN = n;
+    filas = filas.slice(1);
+  }
+  let omitidas = 0;
+  const out: string[] = [];
+  filas.forEach((f) => {
+    if (iN >= 0 && f[iN] && f[iN] !== '1') { omitidas++; return; }
+    const val = (f[iV] ?? '').replace(/\s/g, '');
+    const color = iC >= 0 ? (f[iC] ?? '') : '';
+    const grupo = iG >= 0 ? (f[iG] ?? '1') : '1';
+    out.push(`${val}, ${color}, ${grupo || '1'}`);
+  });
+  if (!out.length) throw new Error('No encontré cuerdas en el archivo.');
+  const aviso = omitidas === 1 ? 'Se omitió 1 cuerda que no es de nivel 1.' : omitidas ? `Se omitieron ${omitidas} cuerdas que no son de nivel 1.` : null;
+  return { text: '# valor, color, grupo   (vacío = sin valor; nunca es cero)\n' + out.join('\n'), n: out.length, aviso };
+}
+
+const EJEMPLO_CSV = 'valor,color,grupo\n' + HUANUCO_CSV.split('\n').slice(1).map((l) => l.split(',').map((s) => s.trim()).join(',')).join('\n') + '\n';
+
 function recordToCsv(cords: QCords): string {
   return '# valor, color, grupo\n' + cords.filter((c) => c[0] === 1).map((c) => `${c[2] ?? ''}, ${c[3] ?? ''}, ${c[5] + 1}`).join('\n');
 }
@@ -67,6 +103,20 @@ export default function Laboratorio() {
   const [err, setErr] = useState<string | null>(null);
   const [loadId, setLoadId] = useState('QU0479/KH0494');
   const [elapsed, setElapsed] = useState(0);
+  const [archivo, setArchivo] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [sobre, setSobre] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const leerArchivo = async (f: File | undefined) => {
+    if (!f) return;
+    if (f.size > 2_000_000) { setArchivo({ ok: false, msg: `${f.name} pesa más de 2 MB.` }); return; }
+    try {
+      const r = importarCsv(await f.text());
+      setText(r.text); setRes(null); setErr(null);
+      setArchivo({ ok: true, msg: `Cargado ${f.name}: ${r.n} cuerdas.${r.aviso ? ' ' + r.aviso : ''}` });
+    } catch (e) { setArchivo({ ok: false, msg: `${f.name}: ${(e as Error).message}` }); }
+  };
+  const ejemploUrl = useMemo(() => URL.createObjectURL(new Blob([EJEMPLO_CSV], { type: 'text/csv' })), []);
 
   const st = useApiStatus();
 
@@ -116,7 +166,7 @@ export default function Laboratorio() {
         <p className="eyebrow">Laboratorio · API en vivo</p>
         <h1>Trae tu quipu</h1>
         <p className="lede">
-          Escribe o pega las cuerdas de nivel 1 de un quipu (valor, color Ascher y grupo). El <b>backend de PachaCode</b> calcula su firma de Huánuco,
+          Sube un archivo CSV con las cuerdas de nivel 1 de un quipu (valor, color Ascher y grupo), o escríbelas a mano. El <b>backend de PachaCode</b> calcula su firma de Huánuco,
           su p-valor por permutación, su percentil en el corpus y sus <b>quipus hermanos</b>.
         </p>
         <div className={`api-badge ${st.phase === 'online' ? 'ok' : st.phase === 'offline' ? 'off' : ''}`}>
@@ -130,15 +180,24 @@ export default function Laboratorio() {
       <div className="grid2 lab">
         <div className="card">
           <h2>Cuerdas</h2>
+          <div className={`csv-drop ${sobre ? 'sobre' : ''}`}
+            onDragOver={(e) => { e.preventDefault(); setSobre(true); }} onDragLeave={() => setSobre(false)}
+            onDrop={(e) => { e.preventDefault(); setSobre(false); leerArchivo(e.dataTransfer.files?.[0]); }}>
+            <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,text/csv" hidden onChange={(e) => { leerArchivo(e.target.files?.[0]); e.target.value = ''; }} />
+            <button className="btn primary" onClick={() => fileRef.current?.click()}>Subir CSV</button>
+            <span className="muted small">o arrastra el archivo aquí · columnas <b>valor, color, grupo</b> · <a href={ejemploUrl} download="ejemplo-huanuco.csv">descargar ejemplo</a></span>
+          </div>
+          {archivo && <p className={archivo.ok ? 'csv-ok' : 'warn'}>{archivo.msg}</p>}
           <div className="presets">
-            <button className="btn ghost sm" onClick={() => setText(HUANUCO_CSV)}>Huánuco</button>
+            <button className="btn ghost sm" onClick={() => { setText(HUANUCO_CSV); setArchivo(null); }}>Huánuco</button>
             <button className="btn ghost sm" onClick={shuffle}>Mezclar orden</button>
             <span className="load">
               <input value={loadId} onChange={(e) => setLoadId(e.target.value)} placeholder="QU0479/KH0494" />
               <button className="btn ghost sm" onClick={loadFicha}>Cargar ficha</button>
             </span>
           </div>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} rows={18} />
+          <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} rows={18}
+            onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); leerArchivo(e.dataTransfer.files?.[0]); }} />
           {errors.length > 0 && <p className="warn">{errors.slice(0, 3).join(' · ')}</p>}
           <div className="lab-run">
             <label>Permutaciones

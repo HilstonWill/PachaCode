@@ -285,3 +285,10 @@
   .guia-btn { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .guia-btn { animation: none; } }
+
+/* Trae tu quipu: subir CSV */
+.csv-drop { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; margin-bottom: 12px; border: 2px dashed rgba(232,176,74,.4); border-radius: 14px; background: rgba(232,176,74,.05); transition: background .2s, border-color .2s; }
+.csv-drop.sobre { background: rgba(232,176,74,.16); border-color: var(--gold); }
+.csv-drop .small { flex: 1; min-width: 200px; }
+.csv-ok { color: #7fb3a8; font-size: 14px; margin: 0 0 10px; }
+@media (max-width: 700px) { .csv-drop .btn { width: 100%; } }

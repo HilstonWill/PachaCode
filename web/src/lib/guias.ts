@@ -46,7 +46,8 @@ export const GUIAS: Record<string, Paso[]> = {
   ],
   laboratorio: [
     { h: 'Trae tu quipu', t: 'Trae tu quipu', d: 'Analiza cualquier quipu con el mismo método que usamos en el corpus.' },
-    { h: 'Cuerdas', t: 'Tus cuerdas', d: 'Escribe o pega una cuerda por línea: valor, color y grupo. Viene cargado Huánuco como ejemplo; «Mezclar orden» lo desordena.' },
+    { sel: '.csv-drop', t: 'Sube tu CSV', d: 'Pulsa «Subir CSV» o arrastra el archivo: columnas valor, color y grupo (descarga el ejemplo si dudas). Las cuerdas aparecen abajo y en la vista previa.' },
+    { h: 'Cuerdas', t: 'Tus cuerdas', d: 'Aquí se ven las cuerdas cargadas, una por línea, y se pueden corregir a mano. Viene Huánuco como ejemplo; «Mezclar orden» lo desordena.' },
     { sel: '.lab-run', t: 'Analizar', d: 'Calcula en el servidor. Si está dormido, puedes calcular en tu navegador con el mismo motor.' },
     { h: 'Vista previa', t: 'Vista previa', d: 'Así se dibuja tu quipu mientras escribes.' },
     { h: 'API pública', t: 'API pública', d: 'Otros programas pueden usar el mismo análisis a través de la API.' },
