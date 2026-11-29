@@ -2,6 +2,9 @@
 
 **Hackatón Global del Quipu 2026 · Descifrando el Quipu**
 
+- 🌐 **Demo:** https://pachacode.vercel.app
+- ⚙️ **API:** https://pachacode-api.onrender.com/api (plan gratuito de Render: el primer pedido tras un rato inactivo puede tardar ~50 s)
+
 PachaCode convierte el **modelo etnohistórico de Huánuco (1549)** en una *firma computacional* de 16 métricas sobre
 **color**, **valor de los nudos** y **posición** de cada cuerda. Después la busca en **588 fichas y 52 706 cuerdas** de quipus arqueológicos (Open Quipu)
 y demuestra con **pruebas de permutación** que las coincidencias encontradas no son azar.
