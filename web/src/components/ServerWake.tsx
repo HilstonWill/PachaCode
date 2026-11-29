@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { retryWake, useApiStatus } from '../lib/apiStatus';
 
-/** Aviso flotante mientras el servidor gratuito de Render despierta. */
+/** Aviso flotante mientras el servidor gratuito despierta. */
 export default function ServerWake() {
   const s = useApiStatus();
   const [hidden, setHidden] = useState(false);
@@ -30,8 +30,8 @@ export default function ServerWake() {
             <button className="wake-x" onClick={() => setHidden(true)} aria-label="Ocultar">×</button>
           </div>
           <p>
-            PachaCode es un <b>MVP</b> y su API corre en el <b>plan gratuito de Render</b>, que se apaga tras unos minutos sin uso.
-            El primer arranque tarda unos 50 s. Mientras tanto puedes navegar: los resultados ya están cargados.
+            PachaCode es un <b>MVP</b> y por ahora usa un <b>servidor gratuito</b>, que se duerme tras unos minutos sin uso.
+            Despertarlo toma cerca de un minuto. Mientras tanto puedes navegar: los resultados ya están cargados.
           </p>
           <div className="wake-bar"><span style={{ width: `${pct}%` }} /></div>
         </>

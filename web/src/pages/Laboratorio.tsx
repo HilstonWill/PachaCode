@@ -120,7 +120,7 @@ export default function Laboratorio() {
         </p>
         <div className={`api-badge ${st.phase === 'online' ? 'ok' : st.phase === 'offline' ? 'off' : ''}`}>
           <span className="api-dot" />
-          {st.phase === 'online' ? `API en línea (${st.ms} ms)` : st.phase === 'offline' ? 'API no disponible: se calculará en tu navegador con el mismo motor' : `Despertando el servidor gratuito (MVP en Render)… ${st.elapsed}s`}
+          {st.phase === 'online' ? `API en línea (${st.ms} ms)` : st.phase === 'offline' ? 'API no disponible: se calculará en tu navegador con el mismo motor' : `Despertando el servidor gratuito (MVP)… ${st.elapsed}s`}
           {st.phase === 'offline' && <button className="btn ghost sm" onClick={retryWake}>Reintentar</button>}
           <a href={`${API_URL}/api`} target="_blank" rel="noreferrer">{API_URL.replace(/^https?:\/\//, '')}/api ↗</a>
         </div>
@@ -153,7 +153,7 @@ export default function Laboratorio() {
             <div className="lab-wait">
               <div className="wake-bar"><span style={{ width: `${Math.min(100, (st.elapsed / 55) * 100)}%` }} /></div>
               <p className="muted small">
-                Este MVP usa el <b>plan gratuito de Render</b>: el servidor se duerme sin uso y tarda ~50 s en despertar.
+                Este MVP usa un <b>servidor gratuito</b>: se duerme sin uso y tarda cerca de un minuto en despertar.
                 Si no quieres esperar, el mismo motor puede correr en tu navegador.
               </p>
               <button className="btn ghost sm" disabled={loading || cords.length === 0 || errors.length > 0} onClick={() => run(true)}>Calcular ya en mi navegador</button>
@@ -170,7 +170,7 @@ export default function Laboratorio() {
 
       {res && (
         <>
-          <div className="lab-src">Calculado en <b>{source === 'servidor' ? 'el servidor (Render)' : 'tu navegador'}</b> · {fmt(elapsed)} ms</div>
+          <div className="lab-src">Calculado en <b>{source === 'servidor' ? 'el servidor' : 'tu navegador'}</b> · {fmt(elapsed)} ms</div>
           <div className="grid3">
             <div className="card center">
               <ScoreRing value={res.puntaje} size={140} label="firma" />

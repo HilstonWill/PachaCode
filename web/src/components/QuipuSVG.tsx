@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { BlockFit, ClosingPair, QRecord } from '../engine/types';
 import { colorName, cssOf, fmt, parsePattern, useData } from '../lib/data';
@@ -20,6 +20,8 @@ export interface QuipuProps {
   onSelect?: (l1Index: number) => void;
   selected?: number | null;
   className?: string;
+  /** Ajusta el dibujo al ancho del contenedor (móvil, portada). */
+  fit?: boolean;
 }
 
 interface Pend {
@@ -164,10 +166,15 @@ export default function QuipuSVG(p: QuipuProps) {
   };
 
   const hp = hover ? pends[hover.i] : null;
+  // ancho total: incluye el final de las etiquetas de bloque para que no se corten a la derecha
+  const labelEnd = (start: number, sum: number, sub: number) => (start < pends.length ? xOf(start) - step / 2 + 2 + labelW(sum, sub) : 0);
+  const svgW = Math.max(width, p.block && !compact ? Math.max(labelEnd(p.block.aStart, p.block.sumA, p.block.subA1), labelEnd(p.block.bStart, p.block.sumB, p.block.subB1)) : 0);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const scale = p.fit && wrapRef.current ? wrapRef.current.clientWidth / svgW : 1;
 
   return (
-    <div className={`quipu-wrap ${p.className ?? ''}`} onMouseLeave={() => setHover(null)}>
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className={`quipu ${p.animate ? 'animate' : ''} ${compact ? 'compact' : ''}`}>
+    <div ref={wrapRef} className={`quipu-wrap ${p.fit ? 'fit' : ''} ${p.className ?? ''}`} onMouseLeave={() => setHover(null)}>
+      <svg width={p.fit ? '100%' : svgW} height={p.fit ? undefined : height} viewBox={`0 0 ${svgW} ${height}`} className={`quipu ${p.animate ? 'animate' : ''} ${compact ? 'compact' : ''}`}>
         {!compact && groupsX.map((g, k) => (
           <line key={k} x1={g.x0 - 4} x2={g.x1 + 4} y1={top - 8} y2={top - 8} className="group-tick" />
         ))}
@@ -219,7 +226,7 @@ export default function QuipuSVG(p: QuipuProps) {
       </svg>
       {p.maxCords != null && total > p.maxCords && <div className="trunc">+{total - p.maxCords} cuerdas</div>}
       {hp && !compact && (
-        <div className="q-tip" style={{ left: Math.min(hp.x + 14, width - 250) }}>
+        <div className="q-tip" style={{ left: Math.max(0, Math.min(hp.x * scale + 14, svgW * scale - 250)), top: 60 * scale }}>
           <div className="q-tip-h">
             <span className="swatch" style={{ background: cssOf(parsePattern(hp.c).parts[0] ?? null, colors) }} />
             Cuerda {hp.i + 1}{hp.order != null && hp.order !== hp.i + 1 ? ` (orden registrado ${hp.order})` : ''}

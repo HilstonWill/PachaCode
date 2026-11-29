@@ -33,6 +33,8 @@ export default function App() {
   const [weights, setWeights] = useState<Weights>(DEFAULT_WEIGHTS);
   const [route] = useRoute();
   const page = route[0] ?? '';
+  const [menu, setMenu] = useState(false);
+  useEffect(() => { setMenu(false); }, [route.join('/')]);
 
   useEffect(() => { startWake(); loadData().then(setData).catch((e) => setErr(String(e))); }, []);
 
@@ -65,7 +67,10 @@ export default function App() {
             <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden><path d="M8 16h48" stroke="#e8b04a" strokeWidth="5" strokeLinecap="round" /><g strokeWidth="4" strokeLinecap="round"><path d="M16 16v38" stroke="#f4f0e6" /><path d="M26 16v30" stroke="#a8653f" /><path d="M36 16v40" stroke="#c8402c" /><path d="M46 16v26" stroke="#f4f0e6" /></g><g fill="#e8b04a"><circle cx="16" cy="30" r="3" /><circle cx="36" cy="26" r="3" /><circle cx="36" cy="34" r="3" /><circle cx="46" cy="30" r="3" /></g></svg>
             <span>Pacha<b>Code</b></span>
           </a>
-          <nav>
+          <button className="menu-btn" aria-expanded={menu} aria-controls="nav" aria-label="Menú" onClick={() => setMenu(!menu)}>
+            <span /><span /><span />
+          </button>
+          <nav id="nav" className={menu ? 'open' : ''}>
             {NAV.map(([p, label, tag]) => (
               <a key={p} href={`#/${p}`} className={page === p || (page === 'ficha' && p === 'explorar') ? 'on' : ''}>
                 {label}{tag && <small>{tag}</small>}
